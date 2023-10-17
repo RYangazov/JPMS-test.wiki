@@ -26,52 +26,59 @@ jvm-javafx-app
 
 ## Ошибки при переводе на JPMS
 
-1. IDEA ругается на module-info.java, т.к. версия JVM проекта 8, а поддержка модулей появиласть только в Java 9.
+1. 
+IDEA ругается на module-info.java, т.к. версия JVM проекта 8, а поддержка модулей появиласть только в Java 9.
 Действие: 
 Поднимаем версию до 9 в Language Level проекта.
 
-2. При сборке проекта появляется ошибка вида:
+2. 
+При сборке проекта появляется ошибка вида:
 Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gradle.api.tasks.compile.AbstractCompile
 Ошибка описана в https://youtrack.jetbrains.com/issue/IDEA-309824
 
 Действие:
 Добавляем в build.gradle.kts плагин id( "org.javamodularity.moduleplugin") version "1.8.12"
 
-3. При сборке появляется ошибка:
+3. 
+При сборке появляется ошибка:
 Could not find or load main class HelloLetsPlotApp
 
 Действие:
 Добавляем в build.gradle.kts, в application строку, указывающую на основной модуль:
 mainModule.set(moduleName)
 
-4. Сталкиваемся с ошибкой запрета использования неименнованных объектов компаньонов в модульных приложениях:
+4. 
+Сталкиваемся с ошибкой запрета использования неименнованных объектов компаньонов в модульных приложениях:
 Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)
 
 Действие:
 package org.jetbrains.letsPlot.jvmjavafxapp
 
 5. Ошибки стали следующими:
-`Caused by: java.lang.RuntimeException: Exception in Application start method`
-`Caused by: java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics`
-`Caused by: java.lang.ClassNotFoundException: kotlin.jvm.internal.Intrinsics`
+```
+Caused by: java.lang.RuntimeException: Exception in Application start method
+Caused by: java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics
+Caused by: java.lang.ClassNotFoundException: kotlin.jvm.internal.Intrinsics
+```
 
 Действие:
 По советам из [stackoverflow](https://stackoverflow.com/questions/44197521/gradle-project-java-lang-noclassdeffounderror-kotlin-jvm-internal-intrinsics/58624653#58624653), чтобы проект находил stdlib в classpath добавлен блок:
+```
+tasks.withType<Jar> {
+    // Otherwise you'll get a "No main manifest attribute" error
+    manifest {
+        attributes["Main-Class"] = "jvm.javafx.app.HelloLetsPlotApp"
+    }
 
-`tasks.withType<Jar> {`
-    `// Otherwise you'll get a "No main manifest attribute" error`
-    `manifest {`
-        `attributes["Main-Class"] = "jvm.javafx.app.HelloLetsPlotApp"`
-    `}`
+    // To avoid the duplicate handling strategy error
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    `// To avoid the duplicate handling strategy error`
-    `duplicatesStrategy = DuplicatesStrategy.EXCLUDE`
+    // To add all of the dependencies
+    from(sourceSets.main.get().output)
 
-    `// To add all of the dependencies`
-    `from(sourceSets.main.get().output)`
-
-    `dependsOn(configurations.runtimeClasspath)`
-    `from({`
-        `configurations.runtimeClasspath.get().filter { it.name.endsWith("jar") }.map { zipTree(it) }`
-    `})`
-`}`
+    dependsOn(configurations.runtimeClasspath)
+    from({
+        configurations.runtimeClasspath.get().filter { it.name.endsWith("jar") }.map { zipTree(it) }
+    })
+}
+```
