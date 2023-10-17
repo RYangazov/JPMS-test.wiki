@@ -46,9 +46,10 @@ mainModule.set(moduleName)
 
 4. Сталкиваемся с ошибкой запрета объявления классов вне пакетов:
 ```
-Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)```
+Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)
+```
 
-Действие:```package org.jetbrains.letsPlot.jvmjavafxapp```
+Действие: `package org.jetbrains.letsPlot.jvmjavafxapp`
 
 5. Ошибки стали следующими:
 ```
