@@ -35,22 +35,22 @@ IDEA ругается на module-info.java, т.к. версия JVM проек�
 2. 
 При сборке проекта появляется ошибка вида:
 Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gradle.api.tasks.compile.AbstractCompile
-Ошибка описана в https://youtrack.jetbrains.com/issue/IDEA-309824
+Ошибка описана в [IDEA-309824](https://youtrack.jetbrains.com/issue/IDEA-309824)
 
 **Действие:**
 Добавляем в build.gradle.kts плагин `id( "org.javamodularity.moduleplugin") version "1.8.12"`
 
 3. 
 При сборке появляется ошибка:
-Could not find or load main class HelloLetsPlotApp
+`Could not find or load main class HelloLetsPlotApp`
 
 **Действие:**
 Добавляем в build.gradle.kts, в application строку, указывающую на основной модуль:
-mainModule.set(moduleName)
+`mainModule.set(moduleName)`
 
 4. 
 Сталкиваемся с ошибкой запрета объявления классов вне пакетов:
-```Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)```
+`Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)`
 
 **Действие:**
 `package org.jetbrains.letsPlot.jvmjavafxapp`
