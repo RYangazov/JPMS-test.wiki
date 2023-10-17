@@ -34,7 +34,7 @@ IDEA ругается на module-info.java, т.к. версия JVM проек�
 
 2. 
 При сборке проекта появляется ошибка вида:
-Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gradle.api.tasks.compile.AbstractCompile
+`Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gradle.api.tasks.compile.AbstractCompile`
 Ошибка описана в [IDEA-309824](https://youtrack.jetbrains.com/issue/IDEA-309824)
 
 **Действие:**
