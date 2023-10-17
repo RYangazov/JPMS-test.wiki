@@ -84,3 +84,13 @@ tasks.withType<Jar> {
     })
 }
 ```
+
+6.
+При запуске приложения из IDEA возникают ошибки вида:
+```
+Caused by: org.gradle.process.internal.ExecException: Process 'command 'D:\Util\JDK\Corretto11\jdk11.0.18_10\bin\java.exe'' finished with non-zero exit value 1
+	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:415)
+	at org.gradle.process.internal.DefaultJavaExecAction.execute(DefaultJavaExecAction.java:52)
+```
+В настоящий момент не решенная проблема.
+[In progress]
