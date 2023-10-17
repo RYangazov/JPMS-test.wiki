@@ -2,9 +2,9 @@
 
 Добавляем файл module-info.java с содержимым:
 
-`module jvm.javafx.app {
-    requires kotlin.stdlib;
-    requires java.desktop;
+`module jvm.javafx.app {/n
+    requires kotlin.stdlib;/n
+    requires java.desktop;/n
     requires plot.api.jvm;
     requires plot.stem.jvm;
     requires javafx.graphics;
