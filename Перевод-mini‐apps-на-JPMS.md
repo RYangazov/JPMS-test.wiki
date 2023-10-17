@@ -27,20 +27,20 @@ jvm-javafx-app
 ## Ошибки при переводе на JPMS
 
 1. IDEA ругается на module-info.java, т.к. версия JVM проекта 8, а поддержка модулей появиласть только в Java 9.
-_**Действие: **_
+**Действие:**
 Поднимаем версию до 9 в Language Level проекта.
 
 2. При сборке проекта появляется ошибка вида:
 Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gradle.api.tasks.compile.AbstractCompile
 Ошибка описана в https://youtrack.jetbrains.com/issue/IDEA-309824
 
-**Действие: **
+**Действие:**
 Добавляем в build.gradle.kts плагин `id( "org.javamodularity.moduleplugin") version "1.8.12"`
 
 3. При сборке появляется ошибка:
 Could not find or load main class HelloLetsPlotApp
 
-**Действие: **
+**Действие:**
 Добавляем в build.gradle.kts, в application строку, указывающую на основной модуль:
 mainModule.set(moduleName)
 
@@ -49,7 +49,7 @@ mainModule.set(moduleName)
 Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)
 ```
 
-**Действие: **
+**Действие:**
 `package org.jetbrains.letsPlot.jvmjavafxapp`
 
 5. Ошибки стали следующими:
@@ -59,7 +59,7 @@ Caused by: java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics
 Caused by: java.lang.ClassNotFoundException: kotlin.jvm.internal.Intrinsics
 ```
 
-**Действие: **
+**Действие:**
 По советам из [stackoverflow](https://stackoverflow.com/questions/44197521/gradle-project-java-lang-noclassdeffounderror-kotlin-jvm-internal-intrinsics/58624653#58624653), чтобы проект находил stdlib в classpath добавлен блок:
 ```
 tasks.withType<Jar> {
