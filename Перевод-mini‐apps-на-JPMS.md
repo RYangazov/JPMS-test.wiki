@@ -49,11 +49,11 @@ Cannot cast org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated to org.gra
 `mainModule.set(moduleName)`
 
 4. 
-Сталкиваемся с ошибкой запрета объявления классов вне пакетов:
+Сталкиваемся с ошибкой запрета объявления классов вне пакетов в модольных проектах:
 `Caused by: java.lang.module.InvalidModuleDescriptorException: HelloLetsPlotApp$Companion.class found in top-level directory (unnamed package not allowed in module)`
 
 **Действие:**
-`package org.jetbrains.letsPlot.jvmjavafxapp`
+Помещаем HelloLetsPlotApp в пакет `package jvm.javafx.app`
 
 5. 
 Ошибки стали следующими:
