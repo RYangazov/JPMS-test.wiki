@@ -2,7 +2,7 @@
 
 Добавляем файл module-info.java с содержимым:
 
-module jvm.javafx.app {
+`module jvm.javafx.app {
     requires kotlin.stdlib;
     requires java.desktop;
     requires plot.api.jvm;
@@ -10,7 +10,7 @@ module jvm.javafx.app {
     requires javafx.graphics;
     requires javafx.swing;
     requires platf.jfx.swing.jvm;
-}
+}`
 
 В расположение:
 
