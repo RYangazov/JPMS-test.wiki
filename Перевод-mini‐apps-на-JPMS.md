@@ -2,7 +2,7 @@
 
 Добавляем файл module-info.java с содержимым:
 ```
-module jvm.javafx.app {/n
+module jvm.javafx.app {
     requires kotlin.stdlib;
     requires java.desktop;
     requires plot.api.jvm;
@@ -12,10 +12,9 @@ module jvm.javafx.app {/n
     requires platf.jfx.swing.jvm;
 }
 ```
-
 В расположение:
-
-`jvm-javafx-app
+```
+jvm-javafx-app
 │   build.gradle.kts
 │   README.md
 └───src
@@ -23,8 +22,7 @@ module jvm.javafx.app {/n
         └───kotlin
                 HelloLetsPlotApp.kt
                 module-info.java`
-
-
+```
 
 ## Ошибки при переводе на JPMS
 
