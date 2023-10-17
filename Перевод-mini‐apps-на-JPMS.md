@@ -14,14 +14,14 @@
 
 В расположение:
 
-jvm-javafx-app
+`jvm-javafx-app
 │   build.gradle.kts
 │   README.md
 └───src
     └───main
         └───kotlin
                 HelloLetsPlotApp.kt
-                module-info.java
+                module-info.java`
 
 
 
